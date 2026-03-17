@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>عيد سعيد</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cairo', sans-serif;
+  overflow: hidden;
+  color: #00fff7;
+}
+
+/* خلفية نيون */
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, #0fffcf, #203a43, #2c5364, #00b3b3);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  z-index: 0;
+}
+
+@keyframes gradientMove {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* الكارد */
+.card {
+  position: relative;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(15px);
+  padding: 35px;
+  border-radius: 25px;
+  text-align: center;
+  width: 420px;
+  box-shadow: 0 0 80px rgba(0,255,255,0.5);
+  z-index: 2;
+}
+
+/* الهلال */
+.moon {
+  font-size: 38px;
+  margin-bottom: 8px;
+  text-shadow: 0 0 15px #00fff7,0 0 30px #00fff7;
+}
+
+/* العنوان */
+h1 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+  text-shadow: 0 0 10px #00fff7,0 0 30px #00fff7;
+}
+
+/* الصور */
+.content {
+  position: relative;
+}
+
+.main-img {
+  width: 220px;
+  border-radius: 15px;
+  margin: 10px 0;
+  box-shadow: 0 0 25px #00fff7,0 0 50px #00fff7;
+}
+
+/* اللوجو */
+.logo {
+  position: absolute;
+  top: 0;
+  right: -35px;
+  width: 110px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #00fff7;
+}
+
+/* الرسالة */
+p#message {
+  font-size: 15px;
+  line-height: 1.9;
+  font-weight: bold;
+  white-space: pre-line;
+  text-shadow: 0 0 8px #00fff7;
+}
+
+/* النجوم */
+.star {
+  position: absolute;
+  color: #fff;
+  font-size: 12px;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* الفوانيس */
+.lantern {
+  position: absolute;
+  font-size: 26px;
+  animation: floatLantern 7s linear infinite;
+}
+
+@keyframes floatLantern {
+  from { transform: translateY(100vh); opacity: 0; }
+  to { transform: translateY(-10vh); opacity: 1; }
+}
+
+/* القلوب (من الكود القديم) */
+.float {
+  position: absolute;
+  animation: floatUp linear infinite;
+  color: #00fff7;
+  text-shadow:
+    0 0 5px #00fff7,
+    0 0 10px #00fff7,
+    0 0 20px #00fff7;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.3);
+    opacity: 0;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="moon">🌙</div>
+
+<h1 id="name"></h1>
+
+<div class="content">
+  <img class="main-img" src="https://i.ibb.co/yBRhzPdT/unnamed.jpg">
+  <img class="logo" src="https://i.ibb.co/CprQvr72/logo.png">
+</div>
+
+<p id="message"></p>
+
+<audio id="song" autoplay loop>
+  <source src="https://cdn1.esm3.com/music/2687/esm3.com.81791.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+/* الاسم */
+let nameText = "كل عام وأنتم بخير ✨ أسرة القطاع المالي";
+let i = 0;
+function typingName() {
+  if (i < nameText.length) {
+    document.getElementById("name").innerHTML += nameText.charAt(i);
+    i++;
+    setTimeout(typingName, 60);
+  }
+}
+typingName();
+
+/* الرسالة */
+const fullMessage = `كل عام وأنتم بخير بمناسبة عيد الفطر المبارك 🌙✨
+نتمنى لكم عيدًا مليئًا بالفرحة والسعادة، وأن يعيده الله عليكم بالصحة والنجاح والتوفيق 💙
+شكرًا لجهودكم المستمرة وروح التعاون التي تجعلنا دائمًا أقوى 🌸
+
+Happy Eid Al-Fitr 🌙✨
+Wishing you and your families a joyful and blessed Eid.
+May this special occasion bring you happiness, success, and prosperity 💙
+Thank you for your dedication and teamwork that always inspire excellence 🌸`;
+
+let j = 0;
+function typingMessage() {
+  if (j < fullMessage.length) {
+    document.getElementById("message").innerHTML += fullMessage[j];
+    j++;
+    setTimeout(typingMessage, 30);
+  }
+}
+typingMessage();
+
+/* الصوت */
+window.addEventListener("load", () => {
+  let audio = document.getElementById("song");
+  audio.play().catch(() => {
+    document.body.addEventListener("click", () => audio.play());
+  });
+});
+
+/* نجوم */
+function createStars() {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.innerHTML = "✦";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  document.body.appendChild(star);
+}
+setInterval(createStars, 400);
+
+/* فوانيس */
+const lanterns = ['🏮','✨'];
+function createLantern() {
+  const el = document.createElement("div");
+  el.className = "lantern";
+  el.innerHTML = lanterns[Math.floor(Math.random() * lanterns.length)];
+  el.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 7000);
+}
+setInterval(createLantern, 1500);
+
+/* القلوب الكتير (زي الكود القديم بالظبط) */
+const heartChars = ['❤','💖','💘','🌹'];
+function createFloating() {
+  for (let k = 0; k < 4; k++) {
+    const el = document.createElement("div");
+    el.className = "float";
+    el.innerHTML = heartChars[Math.floor(Math.random() * heartChars.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (Math.random() * 15 + 15) + "px";
+    const duration = Math.random() * 3 + 3;
+    el.style.animationDuration = duration + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration * 1000);
+  }
+}
+setInterval(createFloating, 150);
+
+</script>
+
+</body>
+</html>
